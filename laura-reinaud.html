@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estrela Mestra · Laura Reinaud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:        #f5f0e8;
+  --bg2:       #ede7d9;
+  --surface:   #ffffff;
+  --border:    #d8d0c0;
+  --accent:    #2d5a3d;   /* verde bosque */
+  --accent2:   #4a8c62;
+  --accent-lt: #e8f0eb;
+  --warm:      #c4773a;   /* terracota */
+  --text:      #1a1612;
+  --muted:     #7a7060;
+  --subtle:    #b0a898;
+  --font-d:    'DM Serif Display', Georgia, serif;
+  --font-b:    'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-b);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── CURSOR PERSONALIZADO ── */
+*, a, button { cursor: none !important; }
+#cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform .15s ease, opacity .2s;
+  transform: translate(-50%, -50%);
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform .35s ease, width .3s, height .3s, opacity .2s;
+  transform: translate(-50%, -50%);
+  opacity: .5;
+}
+body:hover #cursor { opacity: 1; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.6rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .4s, padding .3s;
+}
+nav.scrolled {
+  background: rgba(245,240,232,0.94);
+  backdrop-filter: blur(14px);
+  padding: 1rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-d);
+  font-size: 1.25rem;
+  color: var(--text);
+  text-decoration: none;
+  display: flex; align-items: center; gap: .5rem;
+}
+.nav-logo-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: .78rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-size: .78rem; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase;
+  background: var(--accent); color: #fff;
+  text-decoration: none;
+  padding: .6rem 1.6rem;
+  border-radius: 100px;
+  transition: background .2s, transform .2s;
+}
+.nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); transition: all .3s; }
+.mobile-menu {
+  display: none; position: fixed; inset: 0;
+  background: var(--bg); z-index: 99;
+  flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: var(--font-d); font-size: 2.4rem; color: var(--text); text-decoration: none; }
+.mobile-close {
+  position: absolute; top: 1.5rem; right: 2.5rem;
+  font-size: 1.8rem; background: none; border: none; color: var(--muted);
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8rem 4rem 4rem 6rem;
+  position: relative;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-size: .72rem; font-weight: 500; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 1.8rem;
+}
+.hero-tag::before {
+  content: '';
+  display: block; width: 28px; height: 1px;
+  background: var(--accent);
+}
+.hero-title {
+  font-family: var(--font-d);
+  font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.08;
+  margin-bottom: 1.8rem;
+  letter-spacing: -.02em;
+}
+.hero-title em { font-style: italic; color: var(--warm); }
+.hero-subtitle {
+  font-size: 1.05rem; color: var(--muted);
+  max-width: 420px; line-height: 1.75;
+  margin-bottom: 2.8rem;
+}
+.hero-btns { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+.btn-pill {
+  display: inline-block;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-b); font-size: .82rem;
+  font-weight: 500; letter-spacing: .06em;
+  text-decoration: none;
+  padding: .95rem 2.4rem;
+  border-radius: 100px;
+  transition: background .2s, transform .2s;
+}
+.btn-pill:hover { background: var(--accent2); transform: translateY(-2px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .85rem; color: var(--text);
+  text-decoration: none; font-weight: 400;
+  transition: gap .2s;
+}
+.btn-ghost:hover { gap: .9rem; }
+.btn-ghost-arrow { font-size: 1.1rem; }
+
+.hero-trust {
+  margin-top: 3.5rem; padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.hero-avatars { display: flex; }
+.hero-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--bg2); border: 2px solid var(--bg);
+  margin-left: -8px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-d); font-size: .9rem; color: var(--accent);
+}
+.hero-avatar:first-child { margin-left: 0; }
+.hero-trust-text { font-size: .82rem; color: var(--muted); line-height: 1.4; }
+.hero-trust-text strong { color: var(--text); font-weight: 500; }
+
+.hero-right {
+  position: relative; overflow: hidden;
+  background: var(--bg2);
+}
+.hero-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(.88);
+  transition: transform 8s ease;
+}
+#hero:hover .hero-img { transform: scale(1.03); }
+.hero-img-badge {
+  position: absolute; bottom: 3rem; left: -1.5rem;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 1.2rem 1.6rem;
+  box-shadow: 0 12px 40px rgba(0,0,0,.12);
+  display: flex; align-items: center; gap: 1rem;
+  animation: floatUp 3s ease-in-out infinite;
+}
+@keyframes floatUp {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.badge-icon { font-size: 1.8rem; }
+.badge-num {
+  font-family: var(--font-d); font-size: 1.6rem;
+  color: var(--accent); line-height: 1;
+}
+.badge-label { font-size: .75rem; color: var(--muted); margin-top: .1rem; }
+
+.hero-img-pill {
+  position: absolute; top: 2.5rem; right: 2rem;
+  background: var(--accent);
+  color: #fff; border-radius: 100px;
+  padding: .6rem 1.2rem;
+  font-size: .75rem; font-weight: 500; letter-spacing: .06em;
+  display: flex; align-items: center; gap: .5rem;
+}
+.pill-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #7fffb0;
+  animation: blink 1.5s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
+
+/* ── SERVICIOS ── */
+#services {
+  padding: 8rem 0;
+  background: var(--surface);
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-size: .7rem; font-weight: 500; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 1rem;
+}
+.section-tag::before { content:''; display:block; width:20px; height:1px; background:var(--accent); }
+.section-title {
+  font-family: var(--font-d);
+  font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+  font-weight: 400; line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.section-title em { font-style: italic; }
+.section-body { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 520px; }
+
+.services-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3rem; align-items: end;
+  margin-bottom: 4rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.4rem 2rem;
+  position: relative; overflow: hidden;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.07);
+  border-color: var(--accent2);
+}
+.service-card.featured {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.service-card.featured .service-desc,
+.service-card.featured .service-duration { color: rgba(255,255,255,.7); }
+.service-card.featured .service-price { color: #fff; }
+.service-card.featured .service-tag { background: rgba(255,255,255,.15); color: #fff; }
+.service-card.featured .service-num { color: rgba(255,255,255,.2); }
+
+.service-num {
+  font-family: var(--font-d); font-size: 3.5rem;
+  color: var(--border); line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.service-icon { font-size: 2rem; margin-bottom: 1rem; }
+.service-name {
+  font-family: var(--font-d);
+  font-size: 1.3rem; font-weight: 400;
+  margin-bottom: .6rem; line-height: 1.25;
+}
+.service-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.4rem; }
+.service-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto;
+}
+.service-price {
+  font-family: var(--font-d); font-size: 1.4rem; color: var(--accent);
+}
+.service-tag {
+  font-size: .7rem; font-weight: 500; letter-spacing: .08em;
+  background: var(--accent-lt); color: var(--accent);
+  padding: .3rem .8rem; border-radius: 100px;
+}
+.service-duration { font-size: .78rem; color: var(--subtle); margin-top: .4rem; }
+
+/* ── SOBRE MÍ ── */
+#about {
+  padding: 8rem 0;
+  background: var(--bg);
+}
+.about-grid {
+  display: grid; grid-template-columns: 5fr 7fr;
+  gap: 6rem; align-items: center;
+}
+.about-img-col { position: relative; }
+.about-img-frame {
+  position: relative;
+  border-radius: 24px; overflow: hidden;
+  aspect-ratio: 3/4;
+}
+.about-img-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover; filter: saturate(.9);
+}
+.about-img-frame::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(45,90,61,.15));
+}
+.about-sticker {
+  position: absolute; top: 2rem; right: -2rem;
+  width: 90px; height: 90px;
+  background: var(--warm); color: #fff;
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-family: var(--font-d); font-size: .85rem;
+  text-align: center; line-height: 1.2;
+  animation: spin-slow 12s linear infinite;
+  box-shadow: 0 8px 24px rgba(196,119,58,.3);
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.about-sticker-inner {
+  display: flex; flex-direction: column;
+  align-items: center;
+  animation: spin-slow 12s linear infinite reverse;
+}
+
+.about-text .section-title { margin-bottom: 1.2rem; }
+.about-text .section-body { margin-bottom: 1.2rem; }
+
+.about-values {
+  display: flex; flex-direction: column; gap: .8rem;
+  margin: 2rem 0;
+}
+.about-value {
+  display: flex; align-items: center; gap: 1rem;
+  font-size: .92rem; color: var(--text);
+}
+.about-value-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+}
+
+.about-certs {
+  display: flex; gap: 1.2rem; flex-wrap: wrap;
+  margin-top: 2rem; padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.cert-chip {
+  display: flex; align-items: center; gap: .5rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 100px; padding: .45rem 1rem;
+  font-size: .75rem; font-weight: 500; color: var(--muted);
+}
+.cert-chip span { font-size: .9rem; }
+
+/* ── PROCESO ── */
+#process {
+  padding: 8rem 0;
+  background: var(--accent);
+  color: #fff;
+}
+#process .section-tag { color: rgba(255,255,255,.6); }
+#process .section-tag::before { background: rgba(255,255,255,.4); }
+#process .section-title { color: #fff; margin-bottom: 4rem; }
+#process .section-title em { color: #b8d9c4; }
+
+.process-steps {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 0;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px; left: 28px; right: 28px; height: 1px;
+  background: rgba(255,255,255,.2);
+}
+.process-step {
+  padding: 0 2rem 0 0;
+  position: relative;
+}
+.step-num-wrap {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.8rem;
+  position: relative; z-index: 1;
+  transition: background .3s;
+}
+.process-step:hover .step-num-wrap { background: rgba(255,255,255,.2); }
+.step-num {
+  font-family: var(--font-d);
+  font-size: 1.2rem; color: #fff;
+}
+.step-title {
+  font-family: var(--font-d);
+  font-size: 1.15rem; color: #fff;
+  margin-bottom: .6rem;
+}
+.step-desc { font-size: .85rem; color: rgba(255,255,255,.65); line-height: 1.65; }
+
+/* ── TESTIMONIOS ── */
+#testimonials {
+  padding: 8rem 0;
+  background: var(--surface);
+}
+.testimonials-intro {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: end;
+  margin-bottom: 4rem;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1.5rem;
+}
+.t-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem 2rem 1.8rem;
+  transition: transform .3s, box-shadow .3s;
+}
+.t-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.06); }
+.t-stars { color: var(--warm); font-size: .9rem; letter-spacing: .1em; margin-bottom: 1rem; }
+.t-text { font-size: .92rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+.t-author { display: flex; align-items: center; gap: .8rem; }
+.t-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--accent-lt); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-d); font-size: 1rem; color: var(--accent);
+  flex-shrink: 0;
+}
+.t-name { font-size: .88rem; font-weight: 500; color: var(--text); }
+.t-role { font-size: .75rem; color: var(--subtle); }
+
+/* ── CONTACTO ── */
+#contact {
+  padding: 8rem 0;
+  background: var(--bg);
+}
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: start;
+}
+
+.contact-left .section-body { margin-bottom: 2.5rem; }
+
+.contact-feature {
+  display: flex; align-items: flex-start; gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.contact-feature-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: var(--accent-lt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.contact-feature-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--subtle); margin-bottom: .2rem; }
+.contact-feature-value { font-size: .94rem; color: var(--text); }
+.contact-feature-value a { color: var(--accent); text-decoration: none; }
+.contact-feature-value a:hover { text-decoration: underline; }
+
+.contact-form-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2.8rem 2.6rem;
+}
+.form-title { font-family: var(--font-d); font-size: 1.5rem; margin-bottom: .5rem; }
+.form-sub { font-size: .88rem; color: var(--muted); margin-bottom: 2rem; }
+.form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-label { font-size: .7rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.form-input, .form-select, .form-textarea {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: .85rem 1.1rem;
+  font-size: .92rem; font-family: var(--font-b); font-weight: 300;
+  color: var(--text); outline: none;
+  transition: border-color .2s, background .2s;
+  -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--subtle); }
+.form-select option { background: var(--surface); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  margin-top: .5rem; width: 100%;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-b); font-size: .85rem;
+  font-weight: 500; letter-spacing: .06em;
+  border: none; border-radius: 100px;
+  padding: 1.1rem; transition: background .2s, transform .2s;
+}
+.form-submit:hover { background: var(--accent2); transform: translateY(-2px); }
+.form-note { font-size: .75rem; color: var(--subtle); text-align: center; margin-top: .8rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,.5);
+  padding: 3rem;
+}
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-logo {
+  font-family: var(--font-d); font-size: 1.2rem;
+  color: #fff; text-decoration: none;
+  display: flex; align-items: center; gap: .5rem;
+}
+.footer-logo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+.footer-links { display: flex; gap: 2rem; list-style: none; }
+.footer-links a { font-size: .78rem; color: rgba(255,255,255,.4); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: #fff; }
+.footer-copy { font-size: .74rem; }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  #hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 7rem 2rem 3rem; }
+  .hero-right { height: 55vw; }
+  .hero-img-badge { left: 1rem; bottom: 1.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .services-header { grid-template-columns: 1fr; gap: 1rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-sticker { right: 1rem; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .process-steps::before { display: none; }
+  .testimonials-intro { grid-template-columns: 1fr; gap: 1rem; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  #cursor, #cursor-ring { display: none; }
+  *, a, button { cursor: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo" id="nav-logo">
+    <div class="nav-logo-dot"></div>
+    <span id="nav-logo-text">Laura Vidal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#process">Proceso</a></li>
+    <li><a href="#testimonials">Testimonios</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta" id="nav-cta-text">Agendar sesión</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#services" class="mobile-link">Servicios</a>
+  <a href="#about" class="mobile-link">Sobre mí</a>
+  <a href="#process" class="mobile-link">Proceso</a>
+  <a href="#contact" class="mobile-link">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-tag" id="hero-tag">Coaching de vida · Online y presencial</span>
+    <h1 class="hero-title" id="hero-title-el">
+      El cambio que buscas<br>empieza con una <em>conversación</em>
+    </h1>
+    <p class="hero-subtitle" id="hero-subtitle">
+      Acompaño a personas a redescubrir su dirección, superar bloqueos y construir una vida que tenga sentido. Metodología basada en psicología positiva y neurociencia.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-pill" id="hero-cta">Agendar sesión gratuita</a>
+      <a href="#process" class="btn-ghost">Cómo funciona <span class="btn-ghost-arrow">→</span></a>
+    </div>
+    <div class="hero-trust">
+      <div class="hero-avatars" id="hero-avatars"></div>
+      <div class="hero-trust-text">
+        <strong id="trust-num">+120 personas</strong> ya transformaron<br>su vida este año
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img" id="hero-img"
+      src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80"
+      alt="Coach" />
+    <div class="hero-img-pill">
+      <div class="pill-dot"></div>
+      <span id="hero-pill-text">Sesiones disponibles</span>
+    </div>
+    <div class="hero-img-badge">
+      <div class="badge-icon">🌱</div>
+      <div>
+        <div class="badge-num" id="badge-num">98%</div>
+        <div class="badge-label" id="badge-label">de satisfacción</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <div>
+        <span class="section-tag">Lo que ofrezco</span>
+        <h2 class="section-title">Servicios diseñados<br>para <em>tu momento</em></h2>
+      </div>
+      <p class="section-body" id="services-intro">Cada servicio está pensado para un punto específico del camino. Si no sabes cuál es el tuyo, la primera sesión es gratuita.</p>
+    </div>
+    <div class="services-grid reveal" style="transition-delay:.1s" id="services-grid"></div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-col reveal">
+        <div class="about-img-frame">
+          <img id="about-img"
+            src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=700&q=80"
+            alt="Foto de perfil" />
+        </div>
+        <div class="about-sticker">
+          <div class="about-sticker-inner">
+            <span id="sticker-num">8</span>
+            <span style="font-size:.65rem;text-align:center;" id="sticker-label">años<br>acompañando</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal" style="transition-delay:.15s">
+        <span class="section-tag">Sobre mí</span>
+        <h2 class="section-title" id="about-title">Soy <em>Laura</em>,<br>y creo en tu potencial</h2>
+        <p class="section-body" id="about-text-1">Psicóloga y coach certificada por la ICF. Llevo 8 años acompañando a profesionales y personas en transición a reconectar con lo que realmente importa en sus vidas.</p>
+        <p class="section-body" id="about-text-2">Mi enfoque combina herramientas de psicología positiva, mindfulness y coaching ontológico. Cada proceso es único, porque cada persona lo es.</p>
+        <div class="about-values" id="about-values"></div>
+        <div class="about-certs" id="about-certs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="process">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">Cómo trabajo</span>
+      <h2 class="section-title">Un proceso <em>simple</em><br>y transformador</h2>
+    </div>
+    <div class="process-steps reveal" style="transition-delay:.1s" id="process-steps"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-intro reveal">
+      <div>
+        <span class="section-tag">Resultados reales</span>
+        <h2 class="section-title">Lo que dicen<br>mis <em>clientes</em></h2>
+      </div>
+      <p class="section-body" id="testimonials-intro-text">Cada historia es diferente. Estas son algunas de las personas que confiaron en el proceso.</p>
+    </div>
+    <div class="testimonials-grid reveal" style="transition-delay:.1s" id="testimonials-grid"></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="reveal">
+        <span class="section-tag">Primer paso</span>
+        <h2 class="section-title">Agenda tu sesión<br><em>gratuita</em></h2>
+        <p class="section-body" id="contact-body">Una llamada de 30 minutos para conocernos, entender tu situación y ver si somos un buen equipo. Sin compromiso.</p>
+        <div style="margin-top:2rem" id="contact-features"></div>
+      </div>
+      <div class="contact-form-wrap reveal" style="transition-delay:.15s">
+        <div class="form-title" id="form-title">¿Hablamos?</div>
+        <div class="form-sub" id="form-sub">Completa el formulario y te escribo en menos de 24 horas.</div>
+        <div class="form-group">
+          <label class="form-label">Nombre completo</label>
+          <input type="text" class="form-input" placeholder="Tu nombre" id="f-nombre" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Correo</label>
+            <input type="email" class="form-input" placeholder="tu@correo.com" id="f-email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp</label>
+            <input type="tel" class="form-input" placeholder="+54 9 11..." id="f-tel" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">¿Qué servicio te interesa?</label>
+          <select class="form-select" id="f-area">
+            <option value="">Seleccioná una opción</option>
+            <option>Sesión de Péndulo Hebreo</option>
+            <option>Carta Natal (para mí)</option>
+            <option>Carta Natal para mi hijo/a (para padres)</option>
+            <option>No sé por dónde empezar</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cuéntame un poco más (opcional)</label>
+          <textarea class="form-textarea" placeholder="¿Qué te trajo aquí? ¿Hay algo que querés soltar, entender o descubrir?" id="f-msg"></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()" id="submit-btn">Quiero mi sesión gratuita</button>
+        <p class="form-note" id="form-note">Sin compromiso · Te respondo en menos de 24 horas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#hero" class="footer-logo" id="footer-logo-el">
+      <div class="footer-logo-dot"></div>
+      <span id="footer-logo-text">Laura Vidal</span>
+    </a>
+    <ul class="footer-links">
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#about">Sobre mí</a></li>
+      <li><a href="#process">Proceso</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+    <span class="footer-copy" id="footer-copy">© 2024 Laura Vidal Coaching.</span>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     CONFIGURACIÓN DEL CLIENTE — EDITAR SOLO ESTE BLOQUE
+     ============================================================ -->
+<script>
+const CONFIG = {
+
+  // — Identidad —
+  nombre:        "Laura Reinaud",
+  especialidad:  "Terapeuta Holística · Astrología · Online",
+  colorAccent:   "#7c4dbe",
+  colorWarm:     "#b08de0",
+
+  // — Hero —
+  heroTitle:     "Tu mapa interior está esperando ser leído",
+  heroTitleEm:   "mapa interior",
+  heroSubtitle:  "Acompaño procesos de sanación y autoconocimiento a través del Péndulo Hebreo y la Astrología. Un espacio de encuentro con vos misma — profundo, amoroso y transformador.",
+  heroCta:       "Escribime para empezar",
+  heroImg:       "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=900&q=80",
+  heroPillText:  "Sesiones disponibles",
+  trustNum:      "+80 personas",
+  trustText:     "acompañadas en su proceso este año",
+  badgeNum:      "100%",
+  badgeLabel:    "online · a distancia",
+  heroAvatarIniciales: ["M","A","V","C"],
+
+  // — Servicios —
+  servicesIntro: "Cada servicio es un portal hacia tu propio interior. Si no sabés por dónde empezar, escribime y lo vemos juntas.",
+  servicios: [
+    {
+      num: "01", icon: "🔮",
+      nombre: "Sesión de Péndulo Hebreo",
+      desc: "Trabajo energético a distancia para identificar y liberar bloqueos, creencias limitantes y cargas emocionales que se acumulan en el cuerpo y frenan tu avance. Una sesión puede aliviar lo que años no pudieron nombrar.",
+      precio: "Consultar", duracion: "Sesión individual",
+      tag: "A distancia", featured: false,
+    },
+    {
+      num: "02", icon: "✨",
+      nombre: "Carta Natal",
+      desc: "Tu carta natal es el mapa más honesto de quien sos. Analizamos juntas tus dones, tus desafíos, los patrones que se repiten y el propósito que tu alma trajo a esta vida. Una lectura que te cambia la forma de mirarte.",
+      precio: "Consultar", duracion: "Sesión individual",
+      tag: "Más elegida", featured: true,
+    },
+    {
+      num: "03", icon: "🌙",
+      nombre: "Carta Natal para tu hijo/a",
+      desc: "Para padres que quieren comprender a sus hijos desde el alma. Descubrís sus talentos naturales, su forma única de aprender y sus necesidades emocionales más profundas — y podés acompañarlos con más consciencia y menos conflicto.",
+      precio: "Consultar", duracion: "Sesión individual",
+      tag: "Para padres", featured: false,
+    },
+  ],
+
+  // — Sobre mí —
+  aboutTitle:    "Soy Laura, y camino junto a vos",
+  aboutTitleEm:  "Laura",
+  aboutText1:    "Soy terapeuta holística y astróloga. Mi trabajo nació de mi propia búsqueda — la necesidad de sanar, comprender y encontrar un lenguaje para lo que siempre sentí pero no podía nombrar. El Péndulo Hebreo y la Astrología fueron mis herramientas, y hoy las comparto con quienes también buscan algo más.",
+  aboutText2:    "Trabajo de forma online, lo que me permite acompañar a personas de toda América Latina. Cada sesión es un espacio de confianza total, sin juicios. No traigo respuestas hechas — te ayudo a encontrar las tuyas.",
+  aboutImg:      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80",
+  stickerNum:    "∞",
+  stickerLabel:  "con amor y presencia",
+  valores: [
+    "Espacio seguro, confidencial y sin juicios",
+    "Trabajo energético serio y con propósito",
+    "Cada proceso es único, como cada persona",
+  ],
+  certificaciones: [
+    { icon: "🔯", texto: "Péndulo Hebreo certificada" },
+    { icon: "⭐", texto: "Astróloga profesional" },
+    { icon: "🌿", texto: "Terapia Holística" },
+  ],
+
+  // — Proceso —
+  pasos: [
+    { num: "01", titulo: "Me escribís", desc: "Por WhatsApp o por el formulario. Me contás brevemente qué te trae y acordamos el mejor servicio para tu momento." },
+    { num: "02", titulo: "Nos conectamos", desc: "Coordinamos la sesión online. Antes de empezar, hablamos unos minutos para que sientas el espacio y puedas llegar con calma." },
+    { num: "03", titulo: "El trabajo", desc: "Realizo la sesión de Péndulo Hebreo o la lectura de tu Carta Natal. Un espacio de presencia total, energía limpia y honestidad." },
+    { num: "04", titulo: "Integramos juntas", desc: "Cerramos con un espacio para preguntas, reflexión y orientación. Te doy herramientas concretas para seguir procesando lo que surgió." },
+  ],
+
+  // — Testimonios —
+  testimonios: [
+    { texto: "La sesión con Laura fue una experiencia que no esperaba. Salí liviana, como si hubiera dejado un peso que no sabía que cargaba. Su energía y presencia son únicas.", nombre: "Valentina G.", rol: "35 años · Argentina", inicial: "V" },
+    { texto: "Mi carta natal me cambió la forma de verme. Cosas que siempre sentí pero no podía nombrar, de repente tenían sentido. Laura tiene un don especial para explicar y acompañar.", nombre: "Ana C.", rol: "42 años · México", inicial: "A" },
+    { texto: "Pedí la carta natal de mi hijo y fue reveladora. Entendí por qué es tan intenso en algunas áreas y pude dejar de pelearlo. Ahora lo acompaño diferente, con mucha más paz.", nombre: "Mariana P.", rol: "Mamá de Tomás, 8 años · Uruguay", inicial: "M" },
+  ],
+
+  // — Contacto —
+  contactBody:   "Escribime por el formulario o por WhatsApp. Te respondo en menos de 24 horas para coordinar tu sesión.",
+  whatsapp:      "5548999604253",
+  email:         "consultas.lreinaud@gmail.com",
+  instagram:     "",
+  ubicacion:     "Online · Sesiones a distancia",
+  contactFeatures: [
+    { icon: "✉️", label: "Email", value: "consultas.lreinaud@gmail.com", href: "mailto:consultas.lreinaud@gmail.com" },
+    { icon: "📍", label: "Modalidad", value: "100% online · Sesiones a distancia", href: "" },
+    { icon: "🌙", label: "Especialidades", value: "Péndulo Hebreo · Carta Natal", href: "" },
+  ],
+
+  // — Formulario —
+  formTitle:     "¿Hablamos?",
+  formSub:       "Completá el formulario y te escribo en menos de 24 horas.",
+  formNota:      "Sin compromiso · Te respondo antes de 24 horas",
+  submitBtn:     "Quiero agendar mi sesión",
+
+  // — Footer —
+  anio:          "2025",
+};
+
+
+// ============================================================
+//   MOTOR — NO TOCAR A PARTIR DE AQUÍ
+// ============================================================
+
+function applyConfig() {
+  document.documentElement.style.setProperty('--accent', CONFIG.colorAccent);
+  document.documentElement.style.setProperty('--accent2', CONFIG.colorAccent + 'cc');
+  document.documentElement.style.setProperty('--warm', CONFIG.colorWarm);
+
+  document.title = CONFIG.nombre;
+  document.getElementById('nav-logo-text').textContent = CONFIG.nombre;
+  document.getElementById('nav-cta-text').textContent = CONFIG.heroCta;
+
+  // Hero
+  document.getElementById('hero-tag').textContent = CONFIG.especialidad;
+  const ht = document.getElementById('hero-title-el');
+  ht.innerHTML = CONFIG.heroTitle.replace(CONFIG.heroTitleEm, `<em>${CONFIG.heroTitleEm}</em>`);
+  document.getElementById('hero-subtitle').textContent = CONFIG.heroSubtitle;
+  document.getElementById('hero-cta').textContent = CONFIG.heroCta;
+  document.getElementById('hero-img').src = CONFIG.heroImg;
+  document.getElementById('hero-pill-text').textContent = CONFIG.heroPillText;
+  document.getElementById('badge-num').textContent = CONFIG.badgeNum;
+  document.getElementById('badge-label').textContent = CONFIG.badgeLabel;
+  document.getElementById('trust-num').textContent = CONFIG.trustNum;
+
+  // Avatares
+  document.getElementById('hero-avatars').innerHTML =
+    CONFIG.heroAvatarIniciales.map(i =>
+      `<div class="hero-avatar">${i}</div>`
+    ).join('');
+
+  // Servicios
+  document.getElementById('services-intro').textContent = CONFIG.servicesIntro;
+  document.getElementById('services-grid').innerHTML = CONFIG.servicios.map(s => `
+    <div class="service-card ${s.featured ? 'featured' : ''}">
+      <div class="service-num">${s.num}</div>
+      <div class="service-icon">${s.icon}</div>
+      <div class="service-name">${s.nombre}</div>
+      <div class="service-desc">${s.desc}</div>
+      <div class="service-footer">
+        <div>
+          <div class="service-price">${s.precio}</div>
+          <div class="service-duration">${s.duracion}</div>
+        </div>
+        <div class="service-tag">${s.tag}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // About
+  const at = document.getElementById('about-title');
+  at.innerHTML = CONFIG.aboutTitle.replace(CONFIG.aboutTitleEm, `<em>${CONFIG.aboutTitleEm}</em>`);
+  document.getElementById('about-text-1').textContent = CONFIG.aboutText1;
+  document.getElementById('about-text-2').textContent = CONFIG.aboutText2;
+  document.getElementById('about-img').src = CONFIG.aboutImg;
+  document.getElementById('sticker-num').textContent = CONFIG.stickerNum;
+  document.getElementById('sticker-label').innerHTML = CONFIG.stickerLabel.replace(' ', '<br>');
+  document.getElementById('about-values').innerHTML = CONFIG.valores.map(v =>
+    `<div class="about-value"><div class="about-value-dot"></div>${v}</div>`
+  ).join('');
+  document.getElementById('about-certs').innerHTML = CONFIG.certificaciones.map(c =>
+    `<div class="cert-chip"><span>${c.icon}</span>${c.texto}</div>`
+  ).join('');
+
+  // Proceso
+  document.getElementById('process-steps').innerHTML = CONFIG.pasos.map(p => `
+    <div class="process-step">
+      <div class="step-num-wrap"><div class="step-num">${p.num}</div></div>
+      <div class="step-title">${p.titulo}</div>
+      <div class="step-desc">${p.desc}</div>
+    </div>
+  `).join('');
+
+  // Testimonios
+  document.getElementById('testimonials-grid').innerHTML = CONFIG.testimonios.map(t => `
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"${t.texto}"</p>
+      <div class="t-author">
+        <div class="t-avatar">${t.inicial}</div>
+        <div>
+          <div class="t-name">${t.nombre}</div>
+          <div class="t-role">${t.rol}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Contacto
+  document.getElementById('contact-body').textContent = CONFIG.contactBody;
+  document.getElementById('contact-features').innerHTML = CONFIG.contactFeatures.map(f => `
+    <div class="contact-feature">
+      <div class="contact-feature-icon">${f.icon}</div>
+      <div>
+        <div class="contact-feature-label">${f.label}</div>
+        <div class="contact-feature-value">
+          ${f.href ? `<a href="${f.href}">${f.value}</a>` : f.value}
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Form
+  document.getElementById('form-title').textContent = CONFIG.formTitle;
+  document.getElementById('form-sub').textContent = CONFIG.formSub;
+  document.getElementById('submit-btn').textContent = CONFIG.submitBtn;
+  document.getElementById('form-note').textContent = CONFIG.formNota;
+
+  // Footer
+  document.getElementById('footer-logo-text').textContent = CONFIG.nombre;
+  document.getElementById('footer-copy').textContent = `© ${CONFIG.anio} ${CONFIG.nombre} Coaching.`;
+
+  // WhatsApp links dinámicos
+  document.querySelector('.nav-cta').href = '#contact';
+  const waFeature = document.querySelector('.contact-feature-value a[href=""]');
+  if (waFeature) waFeature.href = `https://wa.me/${CONFIG.whatsapp}`;
+  const igFeature = document.querySelectorAll('.contact-feature-value a[href=""]');
+  if (igFeature[1]) igFeature[1].href = `https://instagram.com/${CONFIG.instagram}`;
+}
+
+function handleSubmit() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const tel    = document.getElementById('f-tel').value.trim();
+  const area   = document.getElementById('f-area').value;
+  const msg    = document.getElementById('f-msg').value.trim();
+  if (!nombre) { alert('Por favor ingresa tu nombre.'); return; }
+  const texto = `Hola ${CONFIG.nombre.split(' ')[0]}! Me interesa agendar una sesión.\n\n👤 ${nombre}\n🎯 ${area || 'A conversar'}\n📝 ${msg || '—'}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank');
+}
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('mobileClose').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.remove('open');
+});
+document.querySelectorAll('.mobile-link').forEach(l =>
+  l.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'))
+);
+
+// Cursor personalizado
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx+'px'; cur.style.top = my+'px'; });
+function animRing() {
+  rx += (mx - rx) * .12; ry += (my - ry) * .12;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width='54px'; ring.style.height='54px'; cur.style.transform='translate(-50%,-50%) scale(1.6)'; });
+  el.addEventListener('mouseleave', () => { ring.style.width='36px'; ring.style.height='36px'; cur.style.transform='translate(-50%,-50%) scale(1)'; });
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries =>
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.1 }
+);
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+applyConfig();
+</script>
+</body>
+</html>
